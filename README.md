@@ -2,9 +2,25 @@
 
 Gra przeglądarkowa „Funky Cat na różowo” z muzyką Marcina Nowakowskiego.
 
+## Co jest w grze
+
+- **3 etapy** jednego utworu: Wejście, Solówka i Wielki finał. Jedna gwiazdka odblokowuje kolejny etap.
+- **Cały koncert:** trzy etapy z rzędu z jednym combo i osobnym rankingiem. Odblokowuje go gwiazdka w etapie 3.
+- **Garderoba:** 8 strojów kota za gwiazdki, combo i koncert. Stroje zmieniają tylko wygląd. Zimowa trasa jest otwarta dla wszystkich w grudniu.
+- **12 odznak**, ranking na urządzeniu, karta wyniku do udostępnienia oraz wersja polska i angielska.
+- **Konkursy:** wynik liczy serwer (`wix/`). Nuty i zasady punktacji w `index.html` muszą zgadzać się z plikami `wix/funkycat-data.js` i `wix/funkycat-scorer.js`.
+
+## Pliki
+
+- `index.html`: cała gra
+- `audio/`: muzyka etapów
+- `img/`: ikony i obrazek podglądu linku
+- `manifest.webmanifest`: dane do dodania gry do ekranu głównego
+- `wix/`: serwerowa część konkursów
+
 ## Uruchamianie
 
-Gra i osadzone zasoby znajdują się w pliku `index.html`. Projekt nie wymaga instalacji zależności ani kompilacji.
+Gra znajduje się w pliku `index.html`, a muzyka w folderze `audio/`. Projekt nie wymaga instalacji zależności ani kompilacji.
 
 ## Publikacja
 
