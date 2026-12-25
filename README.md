@@ -18,6 +18,13 @@ Gra przeglądarkowa „Funky Cat na różowo” z muzyką Marcina Nowakowskiego.
 - `manifest.webmanifest`: dane do dodania gry do ekranu głównego
 - `wix/`: serwerowa część konkursów
 
+## Rytm
+
+- Dźwięki złapanych nut odzywają się tylko na uderzeniu perkusji. Bonusy ×2 leżą na werblu (2 i 4), wyjątkiem jest początek refrenu na „raz”. Deszcz nut idzie równymi ósemkami.
+- Czas nut, które mają dźwięk, jest zmierzony w nagraniu, a nie wzięty z równej siatki. Perkusista gra ok. 5-19 ms przed siatką.
+- Złota nuta znika w chwili swojego uderzenia, nie wcześniej.
+- `sync` w danych etapu to krótki odcisk nagrania. Po nim gra znajduje dokładny początek muzyki w każdej przeglądarce. Po podmianie pliku mp3 trzeba go policzyć od nowa.
+
 ## Uruchamianie
 
 Gra znajduje się w pliku `index.html`, a muzyka w folderze `audio/`. Projekt nie wymaga instalacji zależności ani kompilacji.
