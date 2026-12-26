@@ -6,8 +6,8 @@ Gra przeglądarkowa „Funky Cat na różowo” z muzyką Marcina Nowakowskiego.
 
 - **3 etapy** jednego utworu: Wejście, Solówka i Wielki finał. Jedna gwiazdka odblokowuje kolejny etap.
 - **Cały koncert:** trzy etapy z rzędu z jednym combo i osobnym rankingiem. Odblokowuje go gwiazdka w etapie 3.
-- **Na werbel** to trzy krótkie rundy po 16 uderzeń. Stukaj ekran lub naciskaj spację na drugą i czwartą miarę taktu. Kolejne rundy dopuszczają odchylenia do 140, 105 i 75 ms. Wynik 12/16 w Rozgrzewce odblokowuje złotą marynarkę. Rekordy zapisują się lokalnie i nie wpływają na konkurs.
-- **Scena** przypomina plakat jazzowy. Kocur z saksofonem porusza się w rytm muzyki. Trzy różowe nuty ×2 z rzędu uruchamiają dodatkowe światła na osiem uderzeń.
+- **Na werbel** to trzy krótkie rundy po 16 uderzeń. Najpierw słychać cztery uderzenia pałeczek w tempie 116 BPM. Odliczanie 4, 3, 2, 1 kończy się turkusowym sygnałem „TERAZ!” na pierwsze „dwa”. Stukaj w ekran lub naciskaj spację na drugą i czwartą miarę taktu. Wcześniejsze próby podczas odliczania nie odbierają pierwszego punktu. Pauza przed pierwszą próbą wznawia pełne odliczanie. Dźwięki odliczania można wyłączyć razem z efektami nut. Kolejne rundy dopuszczają odchylenia do 140, 105 i 75 ms. Wynik 12/16 w Rozgrzewce odblokowuje złotą marynarkę. Rekordy zapisują się lokalnie i nie wpływają na konkurs.
+- **Scena** przedstawia klub jazzowy z kurtynami, oświetleniem, perkusją, kontrabasem i kocią publicznością. Kocur z saksofonem porusza się w rytm muzyki. Trzy różowe nuty ×2 z rzędu uruchamiają dodatkowe światła na osiem uderzeń.
 - **Garderoba** zawiera 9 strojów kota za gwiazdki, combo, koncert i grę na werblu. Stroje zmieniają tylko wygląd. Zimowa trasa jest otwarta dla wszystkich w grudniu.
 - **12 odznak**, ranking na urządzeniu, karta wyniku do udostępnienia oraz wersja polska i angielska.
 - **Konkursy:** wynik liczy serwer (`wix/`). Nuty i zasady punktacji w `index.html` muszą zgadzać się z plikami `wix/funkycat-data.js` i `wix/funkycat-scorer.js`.
