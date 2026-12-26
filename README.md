@@ -4,9 +4,9 @@ Gra przeglądarkowa „Funky Cat na różowo” z muzyką Marcina Nowakowskiego.
 
 ## Co jest w grze
 
-- **Cztery postacie** są dostępne od początku. Kliknij portret lub użyj strzałek w lewo i w prawo w menu. Gra pamięta wybór na tym urządzeniu.
-- Saksofonista gra solówkę, ksiądz zbiera monety na tacę, polityk do dwóch kieszeni, a król disco polo do złotego cylindra. Każdy ma własną dekorację sceny i animację co 50 trafień z rzędu. Wspólny znacznik nad głową wyznacza miejsce łapania. Zasięg, punktacja i moment akcentów są identyczne dla całej czwórki.
-
+- **Trzy postacie** są dostępne od początku. Kliknij portret lub użyj strzałek w lewo i w prawo w menu. Gra pamięta wybór na tym urządzeniu.
+- **Łapanie monet**. Ksiądz wysuwa tacę w kierunku ruchu, polityk zbiera kolejne złote monety na przemian do prawej i lewej kieszeni, a saksofonista przechyla instrument i łapie je w czarę. Dwa złote znaczniki nad kotem pomagają celować. Każda postać ma własną dekorację sceny i animację co 50 trafień z rzędu.
+- Moneta na ostatnim odcinku lotu zmierza do poruszającego się rekwizytu. Trafienie przypada na uderzenie w muzyce. Zasięg, punktacja i moment akcentów są identyczne dla całej trójki.
 - **3 etapy** jednego utworu: Wejście, Solówka i Wielki finał. Jedna gwiazdka odblokowuje kolejny etap.
 - **Cały koncert:** trzy etapy z rzędu z jednym combo i osobnym rankingiem. Odblokowuje go gwiazdka w etapie 3.
 - **Na werbel** to trzy krótkie rundy po 16 uderzeń. Najpierw słychać cztery uderzenia pałeczek w tempie 116 BPM. Odliczanie 4, 3, 2, 1 kończy się turkusowym sygnałem „TERAZ!” na pierwsze „dwa”. Stukaj w ekran lub naciskaj spację na drugą i czwartą miarę taktu. Wcześniejsze próby podczas odliczania nie odbierają pierwszego punktu. Pauza przed pierwszą próbą wznawia pełne odliczanie. Dźwięki odliczania można wyłączyć razem z efektami nut. Kolejne rundy dopuszczają odchylenia do 140, 105 i 75 ms. Wynik 12/16 w Rozgrzewce odblokowuje złotą marynarkę. Rekordy zapisują się lokalnie i nie wpływają na konkurs.
@@ -25,6 +25,7 @@ Gra przeglądarkowa „Funky Cat na różowo” z muzyką Marcina Nowakowskiego.
 
 ## Rytm
 
+- Pauza wycisza muzykę, efekty i odliczanie w ciągu 14 ms przed wyjściem dźwięku. Po wznowieniu gra używa nowego toru dźwięku i wraca do zapamiętanego miejsca. Pauza przed pierwszym uderzeniem w „Na werbel” rozpoczyna odliczanie od nowa.
 - Głośność akcentów można niezależnie zmieniać w ustawieniach. Zmiana mnożnika i finał nie dokładają klaśnięcia.
 - Przy dużym opóźnieniu słuchawek gra przewiduje ruch kota. Przy szybkiej zmianie kierunku w serii może cicho podkreślić uderzenie z wyprzedzeniem. Jeśli moment na dźwięk już minął, późne złapanie nuty daje punkty bez dodatkowego dźwięku.
 - Dźwięki akcentów są planowane na uderzenia perkusji. Bonusy ×2 leżą na werblu (2 i 4), wyjątkiem jest początek refrenu na „raz”. Deszcz nut idzie równymi ósemkami.

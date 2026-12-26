@@ -5,13 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0c1129">
 <title>Funky Cat na różowo</title>
-<meta name="description" content="Darmowa gra rytmiczna w przeglądarce. Wybierz jednego z czterech kocurów i łap złote nuty w rytm utworu „Na różowo” Marcina Nowakowskiego.">
+<meta name="description" content="Darmowa gra rytmiczna w przeglądarce. Wybierz jednego z trzech kocurów i łap złote nuty w rytm utworu „Na różowo” Marcina Nowakowskiego.">
 <link rel="canonical" href="https://mn74-pixel.github.io/Funky-Cat/">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="pl_PL">
 <meta property="og:locale:alternate" content="en_GB">
 <meta property="og:title" content="Funky Cat na różowo">
-<meta property="og:description" content="Saksofonista, ksiądz, polityk czy król disco polo? Łap nuty w rytm muzyki Marcina Nowakowskiego.">
+<meta property="og:description" content="Saksofonista, ksiądz czy polityk? Łap nuty w rytm muzyki Marcina Nowakowskiego.">
 <meta property="og:url" content="https://mn74-pixel.github.io/Funky-Cat/">
 <meta property="og:image" content="https://mn74-pixel.github.io/Funky-Cat/img/podglad.jpg">
 <meta property="og:image:width" content="1200">
@@ -417,7 +417,7 @@ input[type=range]{width:100%;accent-color:var(--pink);height:32px}
   #start .menu-btn{font-size:clamp(9px,2.72vw,12px)}
 }
 @media(max-height:600px){#start .set-label{display:none}#start .credit{margin-top:12px}}
-#cast{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin-top:-4px;width:100%}
+#cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;margin-top:-4px;width:100%}
 #cast button{position:relative;display:flex;flex-direction:column;justify-content:center;align-items:center;font:800 clamp(10px,2.7vw,13px)/1.08 Outfit,sans-serif;letter-spacing:-.02em;color:#ffefcf;padding:0 0 7px;border-radius:10px;background:#121a36;border:2px solid #485174;overflow:hidden}
 #cast button:before{content:'';position:absolute;top:7%;height:84%;aspect-ratio:1;border-radius:50%;background:var(--swatch);opacity:.19}
 #cast button:hover{border-color:var(--swatch)}
@@ -1058,8 +1058,9 @@ var stageLights=[];
 function buildBackground() {
   var title=G.mode==='title',wide=VW>=900 && VH>=560;
   var space=$('posterSpace').getBoundingClientRect();
-  var h=wide?Math.min(VW*.296,VH*.53):Math.min(space.height*.78,VW*.50);
-  var x=wide?VW*.715:VW*.5,y=wide?VH*.495:space.top+space.height*.475+$('start').scrollTop;
+  // Resizing or loading fonts while a sub-menu is open hides the poster.
+  var h=wide?Math.min(VW*.296,VH*.53):Math.min((space.height||VH*.24)*.78,VW*.50);
+  var x=wide?VW*.715:VW*.5,y=wide?VH*.495:space.height?space.top+space.height*.475+$('start').scrollTop:VH*.34;
   poster={h:h,x:x,y:y};
   stageLights=[];
   bg=mk(VW,VH,function(c){
@@ -1078,8 +1079,8 @@ function paintClub(c,title,wide){
   var tint=title?0:STAGE, velvet=['#831a46','#274176','#722059'][tint];
   var scarlet=['#db3358','#407ba4','#c44585'][tint], glint=['#ff715d','#62d5cc','#ff7967'][tint];
   if(hero){
-    velvet=['','#39134b','#123467','#30216e'][hero];
-    scarlet=['','#8a438f','#238aae','#a72ec4'][hero];
+    velvet=['','#39134b','#123467'][hero];
+    scarlet=['','#8a438f','#238aae'][hero];
     glint=cast[hero].color;
   }
   var seed=4572;
@@ -1110,6 +1111,7 @@ function paintClub(c,title,wide){
   var archY=title?poster.y-h*.15:floor*.53;
   var radius=Math.min(a,archY-top-height*.044);
   function arch(j,col,thick){
+    if(a+j<=0)return;
     c.save();c.translate(cx,archY);c.strokeStyle=col;c.lineWidth=thick;c.beginPath();
     c.moveTo(-a-j,floor-archY);c.ellipse(0,0,a+j,Math.max(2,radius+j),0,Math.PI,TAU);
     c.lineTo(a+j,floor-archY);c.stroke();c.restore();
@@ -1153,7 +1155,7 @@ function paintClub(c,title,wide){
         dot(0,21,13,dark);dot(0,21,11,'#eb9954');
         ink('M-2 14H2V18H7V22H2V29H-2V22H-7V18H-2Z',dark);
         ink('M-3 72H3V82H13V88H3V106H-3V88H-13V82H-3Z',ivory,dark,1.2);
-      }else if(hero===2){
+      }else{
         ink('M-25 -15H25V89L0 111 -25 89Z','#213883','#e4d8ac',2);
         ink('M-24 64L0 83 24 64V89L0 109 -24 89Z','#d9384b');
         ink('M-24 62L0 81 24 62V67L0 86 -24 67Z',ivory);
@@ -1161,17 +1163,6 @@ function paintClub(c,title,wide){
         dot(0,38,21,'#e13f4b');dot(0,38,18,'#fff4cf');
         ink('M-14 40L-9 35 -3 40 10 26 15 31 -3 51Z','#153273');
         line(-29,-13,29,-13,3,brass);
-      }else{
-        // Faceted mirror balls suspended from the fly bar.
-        line(0,-85,0,6,1.3,'#a5a9ca');dot(0,29,25,'#d7efff');
-        c.save();c.translate(0,29);c.rotate(-.27);
-        c.beginPath();c.arc(0,0,24,0,TAU);c.clip();rect(-24,-24,48,48,dark);
-        for(var ny=-4;ny<4;ny++)for(var nx=-5;nx<5;nx++){
-          var dx=nx*5.5,dy=ny*6.5;
-          rect(dx,dy,4.7,5.6,['#764db6','#e779f7','#55b8e3','#aad8ff','#7a81db','#472a78'][Math.floor(roll()*6)]);
-        }
-        c.restore();shine(-11,14,9,'#fefffa');shine(17,42,6,'#ffecaa');
-        for(i=0;i<14;i++)shine(roll()*60-30,55+roll()*64,1+roll()*2,i%2?'#9aeff7':'#ffc0e4');
       }
       c.restore();
     }
@@ -1190,16 +1181,6 @@ function paintClub(c,title,wide){
     }
   }
   rect(0,lip,W,3,brass);rect(0,lip+4,W,17,'#5f2334');rect(0,lip+22,W,2,'#ac593c');
-  if(hero===3){
-    c.save();c.globalAlpha=.52;
-    for(var r=0;r<4;r++)for(var j=-18;j<18;j++){
-      var yy=floor+(lip-floor)*r/4,y2=floor+(lip-floor)*(r+1)/4-1;
-      var dx=plank*(1+.2*r),dx2=dx+plank*.2;
-      c.fillStyle=['#9848bb','#2bb3c4','#d45496','#42357a'][(j+r*3+20)%4];
-      c.beginPath();c.moveTo(cx+dx*j+1,yy);c.lineTo(cx+dx*(j+1)-1,yy);c.lineTo(cx+dx2*(j+1)-1,y2);c.lineTo(cx+dx2*j+1,y2);c.fill();
-    }
-    c.restore();
-  }
   for(i=-32;i<=32;i++)lamp(cx+plank*.88*i,lip+12,3);
   egg(cx,feet,Math.min(room*.69,title?h*.68:PW*.65),(lip-feet)*.79,'#ffae535d');
   // Heavy gathered theatre curtains, in mirrored local coordinates.
@@ -1374,7 +1355,7 @@ function drawFloor(t,pulse) {
 function cueBonus(x,y,left,alpha){
   var r=NOTE_R, k=clamp(left/(BEAT*2),0,1);
   g.save();g.globalAlpha=alpha;
-  if(left>0){
+  if(left>0 && y<Y_CATCH){
     g.fillStyle='#ff31602d';g.fillRect(x-1,y,2,Y_CATCH-y);
     g.translate(x,Y_CATCH);
     var w=r*(1.16+k*1.8);
@@ -1407,17 +1388,16 @@ function shine(x,y,r,col) {
   ink('M0 -1.35 Q.06 -.13 .9 0 Q.06 .1 0 1.35 Q-.08 .11 -.9 0 Q-.09 -.12 0 -1.35Z',col);
   g.restore();
 }
-// The line at y=-103 is shared. Only the reaction after a scored catch varies.
+// Three performers share one timing and scoring model.
 var cast = [
   {id:'sax', name:L('Saksofonista','Sax player'), color:'#ff7194', quote:L('Jeszcze jeden refren?','One more chorus?')},
   {id:'priest', name:L('Ksiądz','Priest'), color:'#c7a6ff', quote:L('Bóg zapłać!','Bless you!')},
-  {id:'politician', name:L('Polityk','Politician'), color:'#59e2df', quote:L('Każda nuta ma mój głos!','Every note gets my vote!')},
-  {id:'disco', name:L('Król disco polo','Disco king'), color:'#ffcc49', quote:L('Parkiet jest nasz!','The dance floor is ours!')}
+  {id:'politician', name:L('Polityk','Politician'), color:'#59e2df', quote:L('Każda nuta ma mój głos!','Every note gets my vote!')}
 ];
 var savedHero=store.get('hero','sax');
 var hero=cast.findIndex(function(h){return h.id===savedHero;});
-if(hero<0)hero=0;
-var flourish=-10, caughtAt=-10, caughtSide=1, entrance=-10;
+if(hero<0){hero=0;store.set('hero',cast[0].id);}
+var flourish=-10, caughtAt=-10, caughtSide=1, caughtSprite=null, caughtPink=false, entrance=-10;
 function castMenu(){
   var menu=$('cast'), labels=$('castLabel');
   labels.textContent=L('Wybierz postać','Choose a character');
@@ -1453,24 +1433,81 @@ function castShow(now,posterH){
   var t=now-(posterH?entrance:flourish);
   return t<0||t>=BEAT*4?0:Math.min(1,t/.18,(BEAT*4-t)/.26);
 }
-function coinToProp(now,x,y,side){
-  var p=(now-caughtAt)/.255;
-  if(catPlain || reduceMotion || G.mode!=='play' || p<0 || p>1)return;
-  g.save();
-  g.translate(p*x+side*Math.sin(p*Math.PI)*36,-101+(y+101)*p);
-  g.scale(.48+.52*Math.abs(Math.cos(p*TAU)),1);
-  dot(0,0,5.1,'#0b1128');dot(0,0,4.35,'#ffc237');dot(0,0,3.2,'#d37023');glintStar(0,0,3,'#ffec9e');
+// The marker gives all players the same horizontal tolerance. Project the
+// moving openings into stage coordinates only while drawing the actual board.
+var sockets=[{x:0,y:0},{x:0,y:0}], boardOrigin=null, reachX=0;
+function socket(side){return sockets[side>0?1:0];}
+function pocketSide(n){
+  if(hero!==2)return 1;
+  if(n.k===K_DROP || n.k===K_RAIN)return n.x>=cat.x?1:-1;
+  return G.gold%2?-1:1;
+}
+function stageX(){
+  // Keep the outside hand and the bell visible on portrait screens.
+  var x=PX+cat.x*PW;
+  var margin=hero===2 ? .49 : .41;
+  return clamp(x-(hero?0:CAT_H*.17),CAT_H*(hero?margin:.28),VW-CAT_H*(hero?margin:.66));
+}
+function mouth(x,y,side,now){
+  if(!boardOrigin)return;
+  var m=g.getTransform(), point=socket(side);
+  point.x=(m.a*x+m.c*y+m.e-boardOrigin.e)/DPR;
+  point.y=(m.b*x+m.d*y+m.f-boardOrigin.f)/DPR;
+  point.dx=point.x-stageX();
+  // A scored coin finishes its travel behind the front edge of the prop.
+  if(reduceMotion)return;
+  var age=now-caughtAt;
+  if(!caughtSprite || age<0 || age>.18 || (hero===2 && caughtSide!==side))return;
+  var u=age/.18;
+  g.save();g.translate(x,y);
+  g.fillStyle=caughtPink?'#ff8eb6':'#fff3a7';
+  g.globalAlpha=(1-u)*.64;
+  g.beginPath();g.ellipse(0,0,(hero===1?17:9)+u*5,4+u*3,0,0,TAU);g.fill();
+  g.globalAlpha=1;
+  if(hero===1){
+    // Flatten into the pile after one short bounce.
+    g.translate(0,-2-5*Math.sin(Math.PI*u)*(1-u));
+    g.scale(1,.95-u*.71);
+  }else{
+    g.beginPath();g.rect(-10,-20,20,21);g.clip();
+    g.translate(0,-3+16*u);g.rotate(u*.52);
+  }
+  g.drawImage(caughtSprite.c,-13,-13,26,26);
+  g.restore();
+  g.save();g.translate(x,y);
+  shine(-8-7*u,-4-10*u,4*(1-u),caughtPink?'#ff89b4':'#ffec8c');
+  shine(9+4*u,-5-4*u,3*(1-u),'#fff9e6');g.restore();
+}
+function windUp(t,side){
+  if(!boardOrigin || reduceMotion)return 0;
+  for(var i=G.head;i<NOTES.length;i++){
+    var n=NOTES[i], left=n.t-t;
+    if(left>.24)break;
+    if(n.st!==0 || left<0 || n.k===K_BAD || n.k===K_DROP || pocketSide(n)!==side)continue;
+    return (1-left/.24)*clamp(2-Math.abs(n.x-cat.x)/catchRadius(n),0,1);
+  }
+  return 0;
+}
+// Offset a short cuff and sleeve between the fixed shoulder and moving paw.
+// Both endpoints use the same local space as the plate.
+function sleeve(x,y,color){
+  var dx=x-19,dy=y+53;
+  g.save();g.translate(19,-53);g.rotate(-Math.atan2(dx,dy));
+  g.scale(1,Math.hypot(dx,dy)/22);
+  ink('M-6 2Q-4 -8 3 -5Q12 0 7 19H-5Z',color,OL,1.65);
+  ink('M2 -1Q8 4 5 15L2 15Z','#393950');
+  ink('M-5 15L7 14 7 21 -5 22Z','#fff2d6',OL,1.2);
   g.restore();
 }
 function drawGuest(cx,feetY,now,beatFrac,posterH,which){
-  var priest=which===1, mayor=which===2, king=which===3;
+  var priest=which===1, mayor=which===2;
   var move=!catPlain && !reduceMotion,p=move?Math.pow(1-beatFrac,2.1):0;
   var swing=move?Math.sin(now*Math.PI/BEAT):0,pose=castShow(now,posterH);
   var hit=move && !posterH?cat.flash:0, solo=move && !posterH?cat.raise:0;
   var nod=move && !posterH?cat.nod:0;
-  var K='#0a1026',P='#fff0cc',A='#ffc034',H='#fff1a1',B='#b76616',V='#af6df7',T='#4ce1dd',F='#fb497c';
-  var fur=priest?'#ffe9c9':mayor?'#ff9b42':'#ffb08d',coat=priest?'#19192f':mayor?'#30529d':'#fff3d4';
-  var trim=priest?V:mayor?'#f54751':T;
+  var K='#0a1026',P='#fff0cc',A='#ffc034',H='#fff1a1',B='#b76616',V='#af6df7';
+  var fur=priest?'#ffe9c9':'#ff9b42',coat=priest?'#19192f':'#30529d';
+  var trim=priest?V:'#f54751';
   var size=(posterH||CAT_H)/100;
   g.save();g.translate(cx,feetY);g.scale(size,size);g.lineJoin='round';g.lineCap='round';
   function stroke(d,col,w){ink(d,null,col,w);}
@@ -1480,33 +1517,22 @@ function drawGuest(cx,feetY,now,beatFrac,posterH,which){
     ink('M-5 -2Q-4 -6 -1 -4Q3 -6 5 -2Q7 4 0 4Q-6 4 -5 -2Z',fur,K,1.35);
     stroke('M-1 -3L-1 0 M2 -3L2 0',K,.8);g.restore();
   }
-  if(!catPlain)shape('#03072299',0,oval(0,0,king?46:37,3));
+  if(!catPlain)shape('#03072299',0,oval(0,0,37,3));
   g.rotate(posterH?0:clamp(cat.lean,-.14,.14)+(cat.dizzy>0?Math.sin(now*30)*.1:0));
   g.save();g.translate(-12,-19);g.rotate(swing*.21);
   var tail='M0 0C-22 19 -43 4 -34 -12Q-28 -21 -34 -27';
   stroke(tail,K,8);stroke(tail,fur,5);stroke('M-34 -27Q-31 -24 -31 -21',trim,5);
   stroke('M-35 -7L-40 -9M-34 -12L-38 -14',K,1.6);g.restore();
-  // Patent shoes, pinstripe trousers and flared stage pants.
-  var split=king?pose*15:0;
+  // Patent shoes and pinstripe trousers.
   pair(function(s){
-    g.save();g.translate(king?5:0,0);
-    if(king){
-      g.translate(0,-29+split);
-      var spread=.29+.88*pose;
-      g.rotate(-spread);g.scale(1,1+pose*.22);
-      ink('M-7 -4L10 -5 9 11 19 27 -4 27 0 11Z',P,K,1.7);
-      ink('M6 4L13 22 17 23 10 12Z','#3093ae');
-      stroke('M-1 20H13',A,1.6);g.restore();g.save();g.translate(4+pose*17,-2*pose);
-    }else{
-      ink('M0 -33L20 -31 17 -17 22 -6 8 -4 0 -21Z',mayor?'#142956':K,P,1);
-      stroke('M12 -19L16 -7',mayor?'#5074ae':'#36374c',1.8);
-    }
-    ink('M8 -8L18 -8Q29 -9 29 -1H7Z',king?A:K,P,1.2);
-    stroke('M19 -6L23 -5',king?H:'#bbc3dc',1.5);
-    stroke('M8 -1H29',K,1.6);g.restore();
+    ink('M0 -33L20 -31 17 -17 22 -6 8 -4 0 -21Z',mayor?'#142956':K,P,1);
+    stroke('M12 -19L16 -7',mayor?'#5074ae':'#36374c',1.8);
+    ink('M8 -8L18 -8Q29 -9 29 -1H7Z',K,P,1.2);
+    stroke('M19 -6L23 -5','#bbc3dc',1.5);
+    stroke('M8 -1H29',K,1.6);
   });
-  g.translate(0,split+1.6*p+nod);
-  g.translate(0,-31);g.rotate(swing*(king?.067:.042)+(king?.04:priest?-.05:0));g.translate(0,31);
+  g.translate(0,1.6*p+nod);
+  g.translate(0,-31);g.rotate(swing*.042+(priest?-.05:0));g.translate(0,31);
   if(priest){
     // Full cassock, roman collar and a row of tiny brass buttons.
     ink('M-13 -65Q-25 -60 -19 -44Q-25 -23 -32 -11Q-8 -4 31 -11L18 -45Q25 -60 10 -64Z',coat,P,1.65);
@@ -1517,23 +1543,16 @@ function drawGuest(cx,feetY,now,beatFrac,posterH,which){
     for(var i=0;i<5;i++)dot(1,-28+i*3.55,.88,A);
     stroke('M-10 -58Q-2 -39 10 -58',A,1);
     stroke('M0 -49V-41M-3 -46H3',H,1.7);
-  }else if(mayor){
+  }else{
     ink('M-12 -64Q-33 -62 -30 -45L-27 -20Q-11 -15 -3 -20L1 -24Q10 -15 30 -21L31 -45Q34 -60 11 -64Z',coat,P,1.6);
     ink('M-15 -62L3 -31 14 -62Z',P);
     ink('M-4 -58H5L3 -53 8 -37 2 -30 -3 -37 0 -53Z','#f94144',K,1.2);
     ink('M-14 -63L1 -30 -20 -48 -15 -50 -21 -54Z M15 -61L3 -30 22 -48 17 -50 21 -54Z','#172b5a');
     dot(18,-51,3.3,P);stroke('M16 -51L18 -49 21 -53','#e33340',1.6);
     dot(2,-28,1.6,A);
-  }else{
-    ink('M-8 -63L-24 -57 -15 -38 -19 -25H14L18 -56 7 -62Z',coat,K,1.7);
-    ink('M-12 -62L-1 -35 10 -62Z','#a8405a');
-    ink('M-17 -63L-25 -45 -15 -50 -1 -35Z M15 -62L23 -48 13 -51 -1 -35Z',T,K,1.3);
-    stroke('M-10 -55Q-2 -36 9 -55',A,1.9);dot(0,-44,3.2,A);glintStar(0,-44,2,K);
-    ink('M-17 -33H16V-26H-18Z',K);shape(A,0,box(-5,-33,10,7,2));glintStar(0,-29.5,3,K);
-    for(i=0;i<3;i++){dot(-14,-42+i*3,1,F);dot(13,-42+i*3,1,F);}
   }
   // Individually articulated faces and headwear.
-  g.save();g.translate(0,-62);g.rotate((king?-.12:priest?.07:-.04)+swing*.052-.086*p+.115*nod-.12*solo);g.translate(0,62);
+  g.save();g.translate(0,-62);g.rotate((priest?.07:-.04)+swing*.052-.086*p+.115*nod-.12*solo);g.translate(0,62);
   if(mayor)g.scale(1.13,1);
   ink('M-24 -77L-26 -97 -11 -89Q-1 -93 11 -89L25 -98 23 -77 28 -72 21 -70 25 -66Q11 -56 -1 -58Q-16 -57 -26 -69L-21 -69 -28 -74Z',fur,K,1.8);
   ink('M-23 -92L-13 -86 -21 -82 M21 -93L14 -86 21 -83Z',priest?V:'#fa5771');
@@ -1554,7 +1573,7 @@ function drawGuest(cx,feetY,now,beatFrac,posterH,which){
     });
     stroke('M-3 -76Q0 -79 3 -76',K,1.5);
     stroke('M-7 -65Q0 -60 7 -65',K,1.6);
-  }else if(mayor){
+  }else{
     ink('M-21 -82L-24 -88 -17 -87Q-17 -93 -3 -94L-8 -98Q11 -99 20 -90L23 -85 20 -79Q14 -89 2 -86Q-15 -82 -16 -88Z','#eae4ef',K,1.4);
     stroke('M-12 -89Q4 -96 15 -88 M-2 -88Q6 -91 12 -88','#9398b0',1.3);
     pair(function(){
@@ -1563,74 +1582,51 @@ function drawGuest(cx,feetY,now,beatFrac,posterH,which){
     });
     ink('M-12 -67Q-1 -64 13 -68Q5 -55 -8 -63Z',P,K,1.4);
     stroke('M0 -65L1 -62M6 -66L7 -64','#be8871',.7);
-  }else{
-    ink('M-21 -81Q-26 -89 -15 -94Q-18 -100 -4 -98Q1 -104 13 -98Q29 -97 19 -86Q14 -80 1 -84L7 -87Q-8 -84 -14 -88L-18 -79Z',K);
-    stroke('M-10 -93Q-2 -98 10 -94M-6 -90Q5 -95 16 -91','#434268',1.9);
-    stroke('M-18 -77H18',K,4);
-    pair(function(){
-      glintStar(10,-76,12.4,A,K);glintStar(10,-76,9.3,'#ae145a');stroke('M8 -74L11 -78',F,1.9);
-    });
-    ink('M-6 -65Q0 -61 10 -66Q5 -56 -6 -65Z',K);
-    stroke('M-1 -62H4',F,1.5);
   }
   ink('M-4 -70Q0 -72 4 -70L0 -66Z',K);
   g.restore();
   if(priest){
-    // Gilt collection plate rises with both arms.
-    var up=5*p+7*hit+4*solo+3*pose;
-    pair(function(){
-      g.save();g.translate(19,-53);g.rotate(-.05+up*.031);
-      ink('M-3 -5Q10 -7 13 12L4 18 -5 5',coat,K,1.8);
-      ink('M5 10L13 7 15 13 8 17Z',P,K,1);g.restore();
-    });
-    g.save();g.translate(2,-32-up);
+    var aim=windUp(now,1);
+    var glide=move?(posterH ? .55*swing : boardOrigin ? reachX : 0):0;
+    var bounce=move && boardOrigin?clamp((now-caughtAt)/.19,0,1):1;
+    var up=3*p+4*solo+2*pose+5*aim-3*Math.sin(bounce*TAU)*(1-bounce)+4*hit;
+    var tray=2+glide*16, tilt=-glide*.105;
+    pair(function(s){sleeve(22+tray*s,-30-up+22*tilt*s,coat);});
+    g.save();g.translate(tray,-32-up);g.rotate(tilt);
     ink('M-33 -5H33Q29 5 18 5L13 9H-13L-18 5Q-28 5 -33 -5Z',A,K,1.65);
     ink('M-25 -1H26L16 4H-16Z',B);
     shape(H,1.5,oval(0,-5,34,6.6));shape('#853623',0,oval(0,-5,30,4.35));
     for(i=-2;i<=2;i++){shape(A,0,oval(i*6,-4.7-i%2,4.1,1.6));}
+    mouth(0,-5,1,now);
     pair(function(){paw(22,2,-.33);});shine(-26,-6,3+hit,H);g.restore();
     if(pose>0||solo>.1){
       g.save();g.globalAlpha=Math.max(pose,solo);g.translate(0,-100-swing*1.6);
       shape('#ffd15324',0,oval(0,0,19,4));stroke('M-18 0C-18 -5 18 -5 18 0C18 5 -18 5 -18 0Z',A,1.9);shine(11,-3,2,H);g.restore();
     }
-    coinToProp(now,2,-38-up,caughtSide);
-  }else if(mayor){
+  }else{
     pair(function(s){
       var wave=s===1?Math.max(solo,pose,posterH?.68+.22*swing:0):0;
-      g.save();g.translate(26,-51);g.rotate(-.42-2.03*wave-swing*.15);
+      var open=windUp(now,s);
+      var tuck=move && boardOrigin && s===caughtSide?clamp(1-(now-caughtAt)/.215,0,1):0;
+      var kick=Math.sin(tuck*Math.PI);
+      g.save();g.translate(26,-51);g.rotate(-.42-2.03*wave-swing*.15-.86*open+.28*kick);
       ink('M-6 -4Q4 -10 8 -2L7 16H-5L-7 6',coat,K,1.7);
       ink('M-5 12H7V17H-5Z',P,K,1.15);paw(1,19,-.24);g.restore();
-      g.save();g.translate(23,-36);g.rotate(.15+hit*.17);g.scale(1+hit*.09,1+hit*.13);
+      g.save();g.translate(23+open*4+3*tuck,-36-3*open+kick*4);
+      g.rotate(.15-.12*open+.15*kick);g.scale(1+.22*open+.19*tuck,1+.2*kick);
       for(i=0;i<2;i++){
-        g.save();g.translate(3+i*5,-3-pose*(5+i*4));g.rotate(.35+.42*i);
+        g.save();g.translate(3+i*5,-3-pose*(5+i*4)+kick*5);g.rotate(.35+.42*i);
         ink('M-5 -12H6V4H-5Z','#6ace99',K,1.1);stroke('M-3 -7V-10H4V-7','#d1ffb1',1.25);
         dot(.5,-4,2.5,'#21796a');g.restore();
       }
       ink('M-14 -2L14 -7 16 11Q4 23 -10 15Z','#4274bb',K,1.9);
       ink('M-14 -2L14 -7 16 -1 4 5 -13 3Z','#122554',K,1);
+      g.save();g.translate(0,-4);g.rotate(-.16);
+      mouth(0,0,s,now);g.restore();
       stroke('M-9 5L-7 13Q3 18 13 10','#8ec9e9',.85);dot(3,1,1.6,A);
       if(pose>.1){glintStar(16,-12,4*pose,H);shine(1,-23,3*pose,A);}
       g.restore();
     });
-    coinToProp(now,caughtSide*25,-39,caughtSide);
-  }else{
-    // One arm points up, the other presents an upside-down gold top hat.
-    g.save();g.translate(-20,-53);g.rotate(.15+.105*swing+.09*solo+.07*p);
-    ink('M5 4Q-7 11 -19 6L-27 -17 -14 -21 -10 -4 -2 -5',P,K,1.75);
-    stroke('M-17 3L-23 -15',T,2);glintStar(-17,-2,3,F);
-    ink('M-27 -16L-14 -20 -15 -25 -29 -21Z',A,K,1);
-    ink('M-26 -21L-32 -32Q-32 -36 -29 -35L-24 -28Q-20 -33 -18 -27L-16 -23Z',fur,K,1.4);
-    shine(-34,-37,3+2*p,H);g.restore();
-    var lift=6*hit+3*p+5*solo;
-    g.save();g.translate(18,-51);g.rotate(-.55-.038*lift);
-    ink('M-4 -1Q0 -7 7 -3L8 16 -4 19Z',P,K,1.7);stroke('M4 3L5 12',T,1.4);g.restore();
-    g.save();g.translate(29,-41-lift);g.rotate(.12+.1*swing);
-    ink('M-15 -4L14 -4 11 17Q0 21 -10 17Z',A,K,1.8);
-    ink('M4 -2H12L10 16 4 17Z',B);stroke('M-9 1L-6 14',H,2);
-    ink('M-14 0L14 -1 13 6 -13 7Z','#bf1263',K,1.1);
-    shape(A,1.7,oval(0,-4,21,6));shape(K,0,oval(0,-4,15,3.8));
-    glintStar(0,4,5,H,K);shine(13,-6,3+2*p,P);paw(-8,17,-.28);g.restore();
-    coinToProp(now,29,-45-lift,1);
   }
   g.restore();
 }
@@ -1685,14 +1681,19 @@ function drawCat(cx,feetY,now,beatFrac,playing,posterH,role) {
   if(LOOK.hat) LOOK.hat(1.5);
   g.restore();
   // Bell lifts on a solo. Both hands follow the horn.
-  g.save();g.translate(7,-63);g.rotate(-.21-.25*cat.raise-.06*pulse-.36*riff);g.translate(-7,63);
+  var recoil=clamp(1-(now-caughtAt)/.20,0,1);
+  var lift=Math.max(windUp(now,1),recoil*recoil);
+  var tilt=move && boardOrigin ? .24*reachX-.20*lift+.085*Math.sin(Math.PI*recoil) : 0;
+  g.save();g.translate(7,-63);g.rotate(-.21-.25*cat.raise-.06*pulse-.36*riff+tilt);g.translate(-7,63);
   ink('M9 -63Q17 -66 16 -58L13 -30Q12 -17 22 -17 Q32 -17 33 -29 L36 -41',null,black,7.8);
   ink('M10 -63Q17 -66 16 -58L13 -30Q12 -17 22 -17 Q32 -17 33 -29 L36 -41',null,brass,4.6);
   ink('M3 -64L11 -65 11 -61 5 -62Z',black);
   ink('M12 -51L19 -51 18 -26Q15 -21 10 -26Z M29 -30Q34 -42 29 -50L50 -45 Q42 -41 37 -27Z',brass,black,1.6);
   ink('M34 -48L47 -45 35 -30Z',red);
   g.save();g.translate(40,-48);g.rotate(.26);
-  shape(brass,1.5,oval(0,0,12,4));shape(black,0,oval(0,0,9.3,2));g.restore();
+  shape(brass,1.5,oval(0,0,12,4));shape(black,0,oval(0,0,9.3,2));
+  mouth(0,0,1,now);
+  ink('M-10 1Q0 6 10 1',null,paper,1.3);g.restore();
   ink('M16 -49L15 -28 M18 -19Q25 -15 30 -23',null,paper,1.15);
   for(var k=0;k<6;k++){dot(18-k*.3,-48+3.6*k,1.65,black);dot(18-k*.3,-48+3.6*k,1,paper);}
   ink('M-4 -38L11 -37 12 -29 -5 -32Z',shade,black,1.3);
@@ -2021,19 +2022,48 @@ function initAudio() {
   if (!Ctx) { audioFailed = true; return; }
   try { AC = new Ctx({ latencyHint: 'interactive' }); } catch (e) { try { AC = new Ctx(); } catch (err) { audioFailed = true; AC = null; return; } }
   try { if (navigator.audioSession) navigator.audioSession.type = 'playback'; } catch (e) {}
-  musicFilter = AC.createBiquadFilter(); musicFilter.type = 'lowpass'; musicFilter.frequency.value = 20000; musicFilter.Q.value = 0.7;
-  musicGain = AC.createGain(); musicGain.gain.value = 0.8;
   analyser = AC.createAnalyser(); analyser.fftSize = 512; analyser.smoothingTimeConstant = 0.7;
-  sfxBus = AC.createGain(); sfxBus.gain.value = 0.8;
-  master = AC.createGain(); master.gain.value = 1;
   limiter = AC.createDynamicsCompressor();
   limiter.threshold.value = -1.5; limiter.knee.value = 0; limiter.ratio.value = 20; limiter.attack.value = 0.002; limiter.release.value = 0.12;
-  musicFilter.connect(musicGain); musicGain.connect(analyser); musicGain.connect(master);
-  sfxBus.connect(master); master.connect(limiter); limiter.connect(AC.destination);
+  limiter.connect(AC.destination);
+  createMix();
   freqData = new Uint8Array(analyser.frequencyBinCount);
   var nb = AC.createBuffer(1, AC.sampleRate, AC.sampleRate), nd = nb.getChannelData(0);
   for (var i = 0; i < nd.length; i++) nd[i] = Math.random() * 2 - 1;
   noiseBuf = nb;
+}
+// Start with an isolated mix so old clicks and accents can never return on resume.
+function createMix() {
+  musicFilter = AC.createBiquadFilter(); musicFilter.type = 'lowpass'; musicFilter.frequency.value = 20000; musicFilter.Q.value = 0.7;
+  musicGain = AC.createGain(); musicGain.gain.value = 0.8;
+  sfxBus = AC.createGain(); sfxBus.gain.value = 0.8;
+  master = AC.createGain(); master.gain.value = 1;
+  musicFilter.connect(musicGain); musicGain.connect(analyser); musicGain.connect(master);
+  sfxBus.connect(master); master.connect(limiter);
+}
+var resumeFloor=null;
+function fadeForPause(){
+  if(!AC || !master)return;
+  var old=master, track=src, clicks=countBus, oldMusic=musicGain;
+  var now=AC.currentTime, cut=now+.014;
+  old.gain.setValueAtTime(1,now);
+  old.gain.linearRampToValueAtTime(0,cut);
+  // Cleanup only owns retired nodes, even on an immediate restart.
+  function release(){
+    old.disconnect();oldMusic.disconnect();
+    if(clicks)clicks.disconnect();
+    if(track)track.disconnect();
+  }
+  if(track && AC.state==='running'){
+    track.onended=release;
+    track.stop(cut+.006);
+  }else{
+    if(track)track.stop();
+    release();
+  }
+  src=null;countBus=null;
+  NOTES.forEach(function(n){n.snd=null;});
+  createMix();
 }
 function fetchStage(si) {
   if (rawCache[si]) return Promise.resolve(rawCache[si]);
@@ -2115,18 +2145,19 @@ function countIn(r,seek){
     tone(822,w,level*.46,.062,'triangle',.001,countBus);
   }
 }
-function startMusic(offset) {
+function startMusic(offset, continuing) {
   stopMusic();
-  var seek=offset || 0, when=AC.currentTime+.12;
+  var seek=offset || 0, when=AC.currentTime+(continuing?.06:.12);
+  if(continuing)resumeFloor=G.t;
   startAt=when-seek;
   musicFilter.frequency.cancelScheduledValues(AC.currentTime);
   musicFilter.frequency.setValueAtTime(20000, AC.currentTime);
   src=AC.createBufferSource();src.buffer=buf;src.connect(musicFilter);
-  if(seek>0){
+  if(seek>0 || continuing){
     musicGain.gain.setValueAtTime(0,when);
     var enter=tapRun?Math.max(when,startAt+tapRun.targets[0]-BEAT-.045):when;
     musicGain.gain.setValueAtTime(0,enter);
-    musicGain.gain.linearRampToValueAtTime(.8,enter+.035);
+    musicGain.gain.linearRampToValueAtTime(.8,enter+(continuing?.014:.035));
   }
   if(tapRun){
     countIn(tapRun,seek);
@@ -2138,6 +2169,7 @@ function startMusic(offset) {
   lastFrame=performance.now();
 }
 function stopMusic() {
+  resumeFloor=null;
   if(countBus){countBus.disconnect();countBus=null;}
   NOTES.forEach(function(n){if(n.snd)muteAccent(n);});
   if(AC){musicGain.gain.cancelScheduledValues(AC.currentTime);musicGain.gain.value=.8;}
@@ -2223,7 +2255,6 @@ function accentSound(n,w,perfect){
   if(n.k===K_GOLD && n.a===2 && noiseBuf){
     if(hero===1)noiseHit(w,'bandpass',3800,12,.19,.095,.001);
     if(hero===2)noiseHit(w,'bandpass',1020,1.3,.16,.064,.001);
-    if(hero===3)noiseHit(w,'highpass',8100,.8,.092,.093,.001);
   }
   // The downbeat of the chorus has a kick, not a backbeat.
   if(Math.abs(n.t-META.chorusStart)<.04) {
@@ -2308,9 +2339,9 @@ var G = {
 var clockNow = 0, modeSince = 0, lastMode = 'title', frameNo = 0;
 
 function resetRound() {
-  caughtAt=flourish=-10;
+  caughtAt=flourish=-10;reachX=0;caughtSprite=null;
   NOTES.forEach(function (n) { n.st = 0; n.ft = 0; n.snd = null; n.near = 9; });
-  G.recover=false;G.bonusChain=0;G.spotlight=-1;
+  G.bonusChain=0;G.spotlight=-1;
   G.t = -0.2; G.score = 0; G.shown = 0; G.combo = 0; G.maxCombo = 0; G.mult = 1; G.gold = 0; G.perfect = 0;
   G.drops = 0; G.bad = 0; G.rain = 0; G.solo = false; G.soloUntil = -1; G.head = 0; G.moved = 0; G.shake = 0;
   G.flash = 0; G.comboPop = 0; G.multPop = 0; G.fired = {}; G.ended = false; G.ledGlitch = 0; G.ledMsg = null; G.cam = null; G.cheer = 0; G.bonus = 0; G.soloCaught = false;
@@ -2356,17 +2387,25 @@ function judge(t, fdt) {
 
 function onCatch(n, dx, t) {
   n.st = 1; n.ft = t;
-  var sx = PX + n.x * PW, sy = Y_CATCH;
+  var side=pocketSide(n), point=socket(side);
+  // Effects are spawned just before drawing. Follow this frame's horizontal
+  // movement even when the pointer has crossed the board in one update.
+  var sx=stageX()+(point.dx||0), sy=point.y||Y_CATCH;
+  var labelX=PX+n.x*PW;
+  if(n.k!==K_DROP || t-caughtAt>.18){
+    caughtAt=t;caughtSide=side;
+    caughtPink=n.a===2 || n.k===K_RAIN || n.k===K_SOLO;
+    caughtSprite=coinSprite(n);
+  }
   var soloF = t < G.soloUntil ? 2 : 1;
   if (n.k === K_GOLD || n.k === K_SOLO || n.k === K_FINAL) {
     G.combo++; G.gold++;
-    caughtAt=t;caughtSide=(G.gold%2)?1:-1;
     if(G.combo%50===0)flourish=t;
     if (G.combo > G.maxCombo) G.maxCombo = G.combo;
     var perfect = dx <= PERFECT_DX;
     if (perfect) G.perfect++;
     var m = multFor(G.combo);
-    if (m > G.mult) { G.multPop = 1; floatText('×' + (m * soloF), sx, sy - 70, { size: 26, col: C.pink, max: 0.9, vy: -40 }); }
+    if (m > G.mult) { G.multPop = 1; floatText('×' + (m * soloF), labelX, Y_CATCH - 70, { size: 26, col: C.pink, max: 0.9, vy: -40 }); }
     G.mult = m;
     var base = n.k === K_SOLO ? 500 : (n.k === K_FINAL ? 1000 : (perfect ? 150 : 100));
     if (n.a === 1 && n.k === K_GOLD) base += 50;
@@ -2384,7 +2423,7 @@ function onCatch(n, dx, t) {
     if (bonusF === 2) {
       burst(sx, sy, 14, SPR.sparkPink, 420, 13, 0.6, { g: 450, up: 90 });
       ring(sx, sy, NOTE_R, NOTE_R * 4.4, 0.45, C.pink, 5);
-      floatText(G.bonusChain%3===0?'TRIO!':'BONUS ×2', clamp(sx,70,VW-70), sy - 66, { size: 19, font: 'Bungee', col: C.pink, max: 0.8, vy: -50, stroke: '#3a0626' });
+      floatText(G.bonusChain%3===0?'TRIO!':'BONUS ×2', clamp(labelX,70,VW-70), Y_CATCH - 66, { size: 19, font: 'Bungee', col: C.pink, max: 0.8, vy: -50, stroke: '#3a0626' });
       lastPerfekt = clockNow;
     }
     burst(sx, sy, big ? 16 : 10, perfect ? SPR.sparkWhite : SPR.sparkGold, big ? 380 : 300, big ? 13 : 10, 0.55, { g: 500, up: 80 });
@@ -2392,9 +2431,9 @@ function onCatch(n, dx, t) {
     ring(sx, sy, NOTE_R * 0.8, NOTE_R * (big ? 3.6 : 2.7), 0.38, perfect ? C.cream : C.gold, big ? 4 : 3);
     if (perfect && (n.a || G.combo % 8 === 0) && clockNow - lastPerfekt > 0.7) {
       lastPerfekt = clockNow;
-      floatText(window.fcTr('PERFEKT!'), sx, sy - 40, { size: 20, font: 'Shrikhand', col: C.pink, max: 0.75, vy: -60, stroke: '#3a0626' });
+      floatText(window.fcTr('PERFEKT!'), labelX, Y_CATCH - 40, { size: 20, font: 'Shrikhand', col: C.pink, max: 0.75, vy: -60, stroke: '#3a0626' });
     } else {
-      floatText('+' + pts, sx, sy - 34, { size: big ? 20 : 16, col: perfect ? C.cream : C.gold, max: 0.6, vy: -90 });
+      floatText('+' + pts, labelX, Y_CATCH - 34, { size: big ? 20 : 16, col: perfect ? C.cream : C.gold, max: 0.6, vy: -90 });
     }
     if (G.combo > 0 && G.combo % 25 === 0) {
       banner(G.combo + ' combo!', { dur: 1.0, size: 0.62, col: C.cream, shade: C.pink, y: 0.43 });
@@ -2413,7 +2452,7 @@ function onCatch(n, dx, t) {
     var rp = 50 * G.mult * soloF;
     G.score += rp;
     burst(sx, sy, 7, SPR.sparkPink, 260, 10, 0.5, { g: 420, up: 60 });
-    floatText('+' + rp, sx, sy - 30, { size: 14, col: C.pinkSoft, max: 0.5, vy: -80 });
+    floatText('+' + rp, labelX, Y_CATCH - 30, { size: 14, col: C.pinkSoft, max: 0.5, vy: -80 });
     cat.flash = 0.8; cat.squash = 0.6;
     sfxCatch(n, false);
   }
@@ -2538,7 +2577,7 @@ gameEl.addEventListener('lostpointercapture', endPointer);
 window.addEventListener('keydown', function (e) {
   var k = e.key;
   if(G.mode==='title' && screen==='start' && (k==='ArrowLeft'||k==='ArrowRight') && !e.altKey && !e.metaKey && !e.ctrlKey){
-    e.preventDefault();var next=$('cast-'+cast[(hero+(k==='ArrowLeft'?3:1))%4].id);
+    e.preventDefault();var next=$('cast-'+cast[(hero+cast.length+(k==='ArrowLeft'?-1:1))%cast.length].id);
     next.click();next.focus({preventScroll:true});return;
   }
   if (G.mode === 'play') {
@@ -2780,29 +2819,27 @@ function pauseGame(reason) {
   if (G.mode !== 'play') return;
   $('pauseReason').textContent = reason === 'background' ? window.fcTr('Gra zatrzymała się po przejściu do innej aplikacji lub karty.') : (reason === 'orientation' ? window.fcTr('Obróć telefon do pionu, aby kontynuować.') : window.fcTr('Odpocznij chwilę — Twój wynik czeka.'));
   if(reason==='stall') {
-    stopMusic();
     $('pauseReason').textContent=L('Obraz się zatrzymał. Wracamy do ostatniego uderzenia.','The screen stalled. Resume from the last beat.');
   }
   $('menuBtn').textContent=tapRun?L('Wybór rundy','Choose a round'):window.fcTr('Wybór etapu');
-  // Do not resume on a partial cue when the count-in was interrupted.
-  if(tapRun && tapRun.next===0)stopMusic();
+  fadeForPause();
   G.mode = 'paused';
   inp.id = null; inp.left = false; inp.right = false;
-  if (AC && AC.state === 'running') AC.suspend();
   show('pause', true);
   $('pauseBtn').hidden = true;
-  setTimeout(function () { $('resumeBtn').focus(); }, 30);
+  setTimeout(function () { if(G.mode==='paused')$('resumeBtn').focus(); }, 30);
 }
 function resumeGame() {
   if (G.mode !== 'paused') return;
-  (AC ? AC.resume() : Promise.resolve()).then(function () {
-    if(G.mode!=='paused')return;
+  if(stageStarting)return;
+  var epoch=stageStartEpoch;
+  unlockAudio().then(function () {
+    if(G.mode!=='paused' || epoch!==stageStartEpoch || document.hidden)return;
     if(tapRun && tapRun.next===0){
-      G.recover=false;
       G.t=tapRun.pickup-.12;
       startMusic(tapRun.pickup);
-    }else if(G.recover){
-      G.recover=false;startMusic(Math.max(0,G.t+CAL/1000));
+    }else{
+      startMusic(Math.max(0,G.t+CAL/1000),true);
     }
     show('pause', false); $('pauseBtn').hidden = false;
     inp.left = false; inp.right = false; inp.id = null;
@@ -3737,6 +3774,16 @@ function readSpectrum(t, active) {
   }
 }
 
+function coinSprite(n){
+  switch(n.k){
+    case K_DROP:return SPR.drop;
+    case K_RAIN:return SPR.rain;
+    case K_SOLO:return SPR.solo;
+    case K_FINAL:return SPR.fin;
+    case K_BAD:return SPR.bad;
+    default:return n.a===2?SPR.goldB:n.a?SPR.goldA:SPR.gold;
+  }
+}
 function drawNotes(t, beatPos) {
   var span = Y_CATCH - Y_SPAWN;
   for (var i = G.head; i < NOTES.length; i++) {
@@ -3755,18 +3802,31 @@ function drawNotes(t, beatPos) {
     }
     var spawnK = clamp((FALL + 0.15 - dtn) / 0.28, 0, 1);
     var sc = n.st === 2 ? 1 : (0.35 + 0.65 * easeOutBack(spawnK));
-    var spr, rot = 0;
+    var spr=coinSprite(n),rot=0;
     switch (n.k) {
-      case K_GOLD: spr = n.a === 2 ? SPR.goldB : (n.a ? SPR.goldA : SPR.gold); rot = Math.sin(beatPos * Math.PI + n.ph) * 0.16; break;
-      case K_DROP: spr = SPR.drop; break;
-      case K_BAD: spr = SPR.bad; rot = Math.sin(t * 9 + n.ph) * 0.18; x += Math.sin(t * 37 + n.ph) * 1.2; break;
-      case K_SOLO: spr = SPR.solo; rot = Math.sin(t * 3) * 0.2; sc *= 1 + 0.08 * Math.sin(t * 10); break;
-      case K_RAIN: spr = SPR.rain; rot = Math.sin(beatPos * Math.PI * 2 + n.ph) * 0.25; break;
-      case K_FINAL: spr = SPR.fin; rot = Math.sin(t * 2) * 0.12; sc *= 1 + 0.06 * Math.sin(t * 8); break;
+      case K_GOLD: rot = Math.sin(beatPos * Math.PI + n.ph) * 0.16; break;
+      case K_BAD: rot = Math.sin(t * 9 + n.ph) * 0.18; x += Math.sin(t * 37 + n.ph) * 1.2; break;
+      case K_SOLO: rot = Math.sin(t * 3) * 0.2; sc *= 1 + 0.08 * Math.sin(t * 10); break;
+      case K_RAIN: rot = Math.sin(beatPos * Math.PI * 2 + n.ph) * 0.25; break;
+      case K_FINAL: rot = Math.sin(t * 2) * 0.12; sc *= 1 + 0.06 * Math.sin(t * 8); break;
+    }
+    // Follow the opening on the final approach. The beat still comes from
+    // n.t, even on a narrow phone or while the player reverses direction.
+    var pull=0;
+    if(n.st===0 && n.k!==K_BAD && dtn<.205 && dtn>0){
+      var u=1-dtn/.205, dx=Math.abs(n.x-cat.x)/catchRadius(n);
+      var lock=n.near<9 || dx<=1 ? 1 : clamp((1.45-dx)/.45,0,1)*clamp((dtn-.008)/EARLY,0,1);
+      var dest=socket(pocketSide(n));
+      pull=u*u*(3-2*u)*lock;
+      // Keep the arc outside the face on the way to the tray.
+      var arc=hero===1 && !reduceMotion ? (dest.x>=stageX()?1:-1)*CAT_H*.22 : 0;
+      x+=(dest.x-x)*pull+arc*lock*Math.sin(Math.PI*u*u);
+      y+=(dest.y-CAT_H*.03-Y_CATCH)*u*u*lock;
+      sc+=(CAT_H*.26/spr.w-sc)*pull;
     }
     if (n.k === K_SOLO || n.k === K_FINAL) {
       // rotating light rays behind special notes
-      g.save(); g.translate(x, y); g.rotate(t * 1.4); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.35 * alpha;
+      g.save(); g.translate(x, y); g.rotate(t * 1.4); g.globalCompositeOperation = 'lighter'; g.globalAlpha = 0.35 * alpha*(1-pull);
       var R = NOTE_R * 4.2;
       var rg = g.createRadialGradient(0, 0, NOTE_R * 0.5, 0, 0, R);
       var rc = n.k === K_SOLO ? '255,90,175' : '255,205,90';
@@ -3780,7 +3840,7 @@ function drawNotes(t, beatPos) {
     }
     // Soft falling trail gives motion depth without touching hit detection.
     if (n.st === 0 && n.k !== K_BAD && !reduceMotion) {
-      g.save(); g.globalAlpha = alpha * .24;
+      g.save(); g.globalAlpha = alpha * .24*(1-pull);
       var trail = g.createLinearGradient(x,y-NOTE_R*2.8,x,y);
       trail.addColorStop(0,'rgba(255,212,133,0)');
       trail.addColorStop(1,n.k === K_RAIN || n.k === K_SOLO ? 'rgba(255,156,210,.9)' : 'rgba(255,222,144,.9)');
@@ -3788,7 +3848,7 @@ function drawNotes(t, beatPos) {
       g.beginPath();g.moveTo(x,y-NOTE_R*2.8);g.lineTo(x,y-NOTE_R*.65);g.stroke();g.restore();
     }
     g.globalAlpha = alpha;
-    if(n.k===K_GOLD && n.a===2 && n.st===0){cueBonus(x,y,dtn,alpha);rot=0;}
+    if(n.k===K_GOLD && n.a===2 && n.st===0){cueBonus(x,y,dtn,alpha*(1-pull));rot=0;}
     var w = spr.w * sc, h = spr.h * sc;
     if (rot) {
       g.save(); g.translate(x, y); g.rotate(rot); g.drawImage(spr.c, -w / 2, -h / 2, w, h); g.restore();
@@ -3805,16 +3865,15 @@ function drawCatchStage(t,pulse) {
   g.strokeStyle=grd;g.lineWidth=2;g.beginPath();g.moveTo(PX,Y_CATCH);g.lineTo(PX+PW,Y_CATCH);g.stroke();
   g.globalAlpha=.1;g.fillStyle=grd;g.fillRect(PX,Y_CATCH,PW,30);
   g.globalAlpha=1;var cx=PX+cat.x*PW;
-  // The player gets an immediate, musical response on a successful catch.
-  if(cat.flash>.02){
-    if (!reduceMotion) {
-      g.save(); g.globalCompositeOperation='lighter'; g.globalAlpha=cat.flash*.16;
-      g.drawImage(SPR.glowGold.c,cx-NOTE_R*2.2,Y_CATCH-NOTE_R*2.2,NOTE_R*4.4,NOTE_R*4.4); g.restore();
-    }
-    var wave=1-cat.flash;g.strokeStyle='rgba(255,223,157,'+(cat.flash*.65)+')';g.lineWidth=2;
-    g.beginPath();g.ellipse(cx,Y_CATCH,CATCH_HW*PW*(1+wave),7+wave*13,0,0,TAU);g.stroke();
+  // Two short marks show the shared reach without suggesting a second target.
+  var width=CATCH_HW*PW;
+  g.strokeStyle=G.solo?C.pink:C.gold;g.lineWidth=2;g.lineCap='round';
+  g.beginPath();
+  for(var s=-1;s<=1;s+=2){
+    var edge=cx+s*width;
+    g.moveTo(edge-s*7,Y_CATCH);g.lineTo(edge,Y_CATCH);g.lineTo(edge,Y_CATCH-5);
   }
-  g.strokeStyle=G.solo?C.pink:C.gold;g.lineWidth=2;g.beginPath();g.ellipse(cx,Y_CATCH,CATCH_HW*PW,7,0,0,TAU);g.stroke();
+  g.stroke();
   g.restore();
 }
 function drawHUD(t) {
@@ -3951,11 +4010,17 @@ function frame(nowMs) {
   var t, playing = G.mode === 'play';
   if (playing) {
     var raw = audioClock() - CAL / 1000;
+    // The device may need a few frames to deliver audio. Hold the board at
+    // the paused beat, but let the scheduler prepare the next audible accent.
+    if(resumeFloor!==null){
+      if(raw<resumeFloor){if(!tapRun)scheduleAccents();return;}
+      resumeFloor=null;
+    }
     var pred = G.t + dt;
     var diff = raw - pred;
     // A sleeping tab can skip seconds of animation while audio keeps playing.
     if(diff>.35 && rawDt>.35 && G.t>0){
-      G.recover=true;pauseGame('stall');return;
+      pauseGame('stall');return;
     }
     G.t = Math.abs(diff) > 0.06 ? raw : pred + diff * 0.12;
     t = G.t;
@@ -3978,6 +4043,7 @@ function frame(nowMs) {
     var px0 = cat.x;
     cat.x += (cat.tx - cat.x) * (1 - Math.exp(-dt * 48));
     cat.vx = (cat.x - px0) / Math.max(dt, 1e-3);
+    reachX+=(clamp(cat.vx*1.1,-1,1)-reachX)*(1-Math.exp(-dt*15));
     scheduleAccents();
     judge(t, rawDt);
     timeline(t);
@@ -4001,7 +4067,7 @@ function frame(nowMs) {
 
     updateFX(dt);
     if (playing && G.solo && Math.floor(beatPos * 2) !== Math.floor((beatPos - dt / BEAT) * 2)) {
-      var s = CAT_H / 100, bxx = PX + cat.x * PW + 50 * s, byy = Y_FEET - 60 * s;
+      var point=socket(caughtSide), bxx=point.x, byy=point.y;
       spawnPart({ x: bxx, y: byy, vx: rnd(10, 70), vy: rnd(-150, -90), ay: -10, drag: 0.6, max: 1.1, size: 12, spr: Math.random() < 0.5 ? SPR.notePink : SPR.noteGold, add: false, rot: rnd(-0.3, 0.3), vr: rnd(-1.5, 1.5), shrink: false });
     }
   }
@@ -4033,8 +4099,10 @@ function frame(nowMs) {
   }
   drawCombo();
   drawCatchStage(t,pulse);
+  boardOrigin=g.getTransform();
+  drawCat(stageX(),Y_FEET,t,beatFrac,playing);
+  boardOrigin=null;
   drawNotes(t,beatPos);
-  drawCat(PX+cat.x*PW,Y_FEET,t,beatFrac,playing);
   drawFX();
   if (G.mode === 'play' || G.mode === 'paused') {
     drawTitleCard(t);
@@ -4138,11 +4206,11 @@ function startTaps(i){
   });
 }
 function tapInput(e){
-  var r=tapRun;if(!r || G.mode!=='play')return;
+  var r=tapRun;if(!r || G.mode!=='play' || resumeFloor!==null)return;
   var age=(performance.now()-e.timeStamp)/1000;
   var t=audioClock()-CAL/1000-(age>=0&&age<.2?age:0);
   if(t-G.t>.4 && performance.now()-lastFrame>350){
-    G.recover=true;pauseGame('stall');return;
+    pauseGame('stall');return;
   }
   advanceTaps(t);
   if(!tapRun || r.next>=16)return;
